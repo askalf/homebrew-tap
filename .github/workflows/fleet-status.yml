@@ -54,11 +54,12 @@ jobs:
     # and lists none either. For both the script computes every open fork PR. The relay's run can
     # wait for someone to approve an outside contributor's workflows; 'Redline post' waits for
     # nobody, so a fork PR's review lane moves when the verdict is posted.
-    # A PR opening, reopening, being pushed to and closing are heard on pull_request_target, which
-    # runs the default branch's workflow with a write token for every PR, a fork's included. A
-    # status sits on the commit, so a PR that arrives at a head or leaves one changes what the PRs
-    # there show; with every such event heard, the action computes the lanes per commit. The push
-    # gives the head it moved from.
+    # A PR opening, reopening, being pushed to and closing run this job on pull_request_target,
+    # which runs the default branch's workflow with a write token for every PR, a fork's included.
+    # A status sits on the commit, so a PR that arrives at a head or leaves one changes what the
+    # PRs there show: each of these events that is delivered computes the heads it touches, per
+    # commit, and the push gives the head it moved from. GitHub does not deliver every one. The
+    # scheduled backfill does not get the missing event; it computes the heads open PRs are at.
     # issue_comment fires for issues too; only PR comments matter. The script re-checks it.
     # A comment starts a run only when it can change a status: a verification comment, an edit
     # away from one, or its deletion.
