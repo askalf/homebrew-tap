@@ -12,7 +12,7 @@ brew install askalf/tap/dario
 Then:
 
 ```sh
-dario login --no-proxy   # your Claude plan (Pro, Max 5x or Max 20x); add --manual for SSH / headless
+dario login --no-proxy   # your Claude plan (Pro, Max or Ultra); add --manual for SSH / headless
 dario proxy              # leave it running, then point any tool at http://localhost:3456 with key `dario`
 ```
 
@@ -22,7 +22,7 @@ Upgrade with `brew upgrade dario`. The formula installs the same package as `npm
 
 ## How the formula stays current
 
-`bump.yml` runs when dario ships a release (dario's release workflow sends this repository a `dario-release` event), every six hours whether or not that event arrived, and when started by hand. A run reads the latest version from the npm registry, and when the formula already names that version it has nothing to bump. Otherwise it:
+`bump.yml` runs when dario ships a release (dario's `homebrew-tap-notify.yml` sends this repository a `dario-release` event once a release run finishes), every six hours whether or not that event arrived, and when started by hand. A run reads the latest version from the npm registry, and when the formula already names that version it has nothing to bump. Otherwise it:
 
 1. Downloads that version's tarball, retrying for about a minute, because the registry can answer 404 for a release published seconds earlier.
 2. Checks the tarball's sha512 against the registry's integrity field.
