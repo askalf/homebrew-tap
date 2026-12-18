@@ -1,8 +1,8 @@
 class Dario < Formula
   desc "Run every AI coding tool you own on your Claude and ChatGPT subscriptions"
   homepage "https://github.com/askalf/dario"
-  url "https://registry.npmjs.org/@askalf/dario/-/dario-6.32.0.tgz"
-  sha256 "bd1c148b44e4c1349bfa6fb99ab52ac00e0ac905198558b7718c211ef497b5df"
+  url "https://registry.npmjs.org/@askalf/dario/-/dario-6.32.1.tgz"
+  sha256 "7343e5ba280d7ee9b8880faf05754105632895ec1cd796d4322bbefabad70057"
   license "MIT"
 
   depends_on "node"
